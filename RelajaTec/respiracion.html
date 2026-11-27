@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicios de Respiración - RelajaTEC</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">RelajaTEC<span class="logo-beta">beta</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html#recursos">Recursos</a></li>
+                <li><a href="foro.html">Comunidad</a></li>
+                <li><a href="encuesta.html" class="btn-secundario">Feedback</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <div class="container">
+            <a href="index.html" class="back-link">← Volver al inicio</a>
+            <h1>Ejercicios de Respiración</h1>
+            <p>Técnicas guiadas e interactivas para calmar la ansiedad en minutos. Elige una técnica y sigue el ritmo visual.</p>
+        </div>
+    </div>
+
+    <main class="container">
+        <div class="technique-cards">
+            <div class="tech-card active" data-tech="box" onclick="selectTech('box')">
+                <h4>Respiración de caja (4-4-4-4)</h4>
+                <p>Inhala 4s · Mantén 4s · Exhala 4s · Mantén 4s. Ideal para enfocarte.</p>
+            </div>
+            <div class="tech-card" data-tech="478" onclick="selectTech('478')">
+                <h4>4-7-8 (relajación profunda)</h4>
+                <p>Inhala 4s · Mantén 7s · Exhala 8s. Excelente antes de dormir o en crisis.</p>
+            </div>
+            <div class="tech-card" data-tech="calm" onclick="selectTech('calm')">
+                <h4>Calma rápida (4-6)</h4>
+                <p>Inhala 4s · Exhala 6s. Simple y efectiva cuando tienes poco tiempo.</p>
+            </div>
+        </div>
+
+        <div class="breath-container">
+            <div class="phase-label" id="phaseLabel">Listo cuando tú lo estés</div>
+            <div class="circle-wrap" id="breathCircle">
+                <div class="circle-inner" id="circleText">Inicia</div>
+            </div>
+            <div class="timer-display" id="timerDisplay">--</div>
+            <div class="controls">
+                <button class="btn-principal" id="startBtn" onclick="toggleBreath()">Iniciar ejercicio</button>
+                <button class="btn-secundario" id="resetBtn" onclick="resetBreath()" style="display:none;">Reiniciar</button>
+            </div>
+            <div class="info-box">
+                <strong>Consejo:</strong> Siéntate cómodo, relaja los hombros y respira por la nariz. Haz 4 a 6 ciclos. Si te sientes mareado, detente y respira normal.
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-col">
+                <a href="index.html" class="logo">RelajaTEC</a>
+                <p>Herramienta de autorregulación emocional. No sustituye atención profesional.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="respiracion.js"></script>
+</body>
+</html>

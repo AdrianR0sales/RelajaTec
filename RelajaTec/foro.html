@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foro de Apoyo - RelajaTEC</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">RelajaTEC<span class="logo-beta">beta</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html#recursos">Recursos</a></li>
+                <li><a href="foro.html">Comunidad</a></li>
+                <li><a href="encuesta.html" class="btn-secundario">Feedback</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="page-header container">
+        <a href="index.html" class="back-link">← Volver al inicio</a>
+        <h1>Foro de apoyo seguro</h1>
+        <p style="color:#6b6560;max-width:560px;margin:0.5rem auto 0;">Espacio anónimo para compartir y apoyarte. El lenguaje ofensivo se filtra automáticamente.</p>
+        <p style="font-size:0.85rem;color:#888;margin-top:0.75rem;">
+            <span class="status-dot" id="statusDot"></span>
+        </p>
+    </div>
+
+    <main class="container" style="max-width:720px;padding-bottom:3rem;">
+        <div class="rules">
+            <strong>Reglas de la comunidad</strong>
+            <ul>
+                <li>Respeta a los demás. Las groserías e insultos se censuran solos.</li>
+                <li>No compartas datos personales (nombre real, teléfono, redes).</li>
+                <li>Si alguien está en crisis, sugiere la sección Ayuda o líneas profesionales.</li>
+                <li>Esto es apoyo entre pares; no es terapia ni diagnóstico.</li>
+            </ul>
+        </div>
+
+        <div class="post-form">
+            <h3 style="margin-bottom:1rem;">Escribe un mensaje</h3>
+            <input type="text" id="alias" placeholder="Alias (opcional)" maxlength="30">
+            <textarea id="postText" placeholder="¿Qué quieres compartir? Estrés, exámenes, tips que te funcionaron…"></textarea>
+            <button class="btn-principal" type="button" onclick="publishPost()">Publicar</button>
+            <p class="aviso" id="avisoCensura"></p>
+        </div>
+
+        <h3 style="margin-bottom:1rem;">Mensajes recientes</h3>
+        <div class="posts" id="postsList">
+            <div class="empty">Cargando…</div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-col">
+                <a href="index.html" class="logo">RelajaTEC</a>
+                <p>Espacio de apoyo entre estudiantes. No sustituye atención profesional.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="foro.js"></script>
+</body>
+</html>

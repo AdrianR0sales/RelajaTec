@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encuesta de Feedback - RelajaTEC</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">RelajaTEC<span class="logo-beta">beta</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html#recursos">Recursos</a></li>
+                <li><a href="foro.html">Comunidad</a></li>
+                <li><a href="encuesta.html" class="btn-secundario">Feedback</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <div class="container">
+            <a href="index.html" class="back-link">← Volver al inicio</a>
+            <h1>Encuesta rápida de feedback</h1>
+            <p style="color:#666;max-width:560px;margin:0.5rem auto 0;">Tu opinión nos ayuda a mejorar la plataforma. Respuestas anónimas (solo en este dispositivo para la demo).</p>
+        </div>
+    </div>
+
+    <main class="container">
+        <form class="form-card" id="feedbackForm" onsubmit="submitFeedback(event)">
+            <div class="form-group">
+                <label>Código de participante (opcional, el mismo del SISCO)</label>
+                <input type="text" id="codigo" placeholder="Ej. AB15IL" maxlength="20">
+            </div>
+
+            <div class="form-group">
+                <label>¿Qué recursos usaste? (puedes marcar varios)</label>
+                <div style="display:flex;flex-direction:column;gap:0.4rem;">
+                    <label style="font-weight:400;"><input type="checkbox" name="recurso" value="respiracion"> Ejercicios de respiración</label>
+                    <label style="font-weight:400;"><input type="checkbox" name="recurso" value="meditacion"> Meditaciones guiadas</label>
+                    <label style="font-weight:400;"><input type="checkbox" name="recurso" value="musica"> Música y sonidos</label>
+                    <label style="font-weight:400;"><input type="checkbox" name="recurso" value="foro"> Foro de apoyo</label>
+                    <label style="font-weight:400;"><input type="checkbox" name="recurso" value="articulos"> Artículos y consejos</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>La página fue fácil de usar desde mi dispositivo</label>
+                <div class="likert">
+                    <label><input type="radio" name="usabilidad" value="1" required> 1</label>
+                    <label><input type="radio" name="usabilidad" value="2"> 2</label>
+                    <label><input type="radio" name="usabilidad" value="3"> 3</label>
+                    <label><input type="radio" name="usabilidad" value="4"> 4</label>
+                    <label><input type="radio" name="usabilidad" value="5"> 5</label>
+                </div>
+                <small style="color:#888;">1 = totalmente en desacuerdo · 5 = totalmente de acuerdo</small>
+            </div>
+
+            <div class="form-group">
+                <label>Después de usar los ejercicios me sentí más tranquilo/a</label>
+                <div class="likert">
+                    <label><input type="radio" name="utilidad" value="1" required> 1</label>
+                    <label><input type="radio" name="utilidad" value="2"> 2</label>
+                    <label><input type="radio" name="utilidad" value="3"> 3</label>
+                    <label><input type="radio" name="utilidad" value="4"> 4</label>
+                    <label><input type="radio" name="utilidad" value="5"> 5</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Volvería a usar la plataforma y se la recomendaría a un compañero</label>
+                <div class="likert">
+                    <label><input type="radio" name="recomienda" value="1" required> 1</label>
+                    <label><input type="radio" name="recomienda" value="2"> 2</label>
+                    <label><input type="radio" name="recomienda" value="3"> 3</label>
+                    <label><input type="radio" name="recomienda" value="4"> 4</label>
+                    <label><input type="radio" name="recomienda" value="5"> 5</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>¿Qué fue lo que más te gustó?</label>
+                <textarea id="gusto" placeholder="Escribe aquí..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>¿Qué mejorarías o agregarías?</label>
+                <textarea id="mejora" placeholder="Escribe aquí..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-principal">Enviar feedback</button>
+            <p class="note">Los datos se guardan localmente en este navegador para la demostración del proyecto. En una versión con servidor se enviarían de forma anónima al equipo de investigación.</p>
+
+            <div class="thanks" id="thanksMsg">
+                ¡Gracias por tu feedback! Nos ayuda mucho a mejorar RelajaTEC.
+            </div>
+        </form>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-col">
+                <a href="index.html" class="logo">RelajaTEC</a>
+                <p>Proyecto de Taller de Investigación II · IT Matamoros</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="encuesta.js"></script>
+</body>
+</html>

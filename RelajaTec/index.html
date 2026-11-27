@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RelajaTEC - Bienestar estudiantil</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">RelajaTEC<span class="logo-beta"></span></a>
+            <ul class="nav-links">
+                <li><a href="#recursos">Recursos</a></li>
+                                <li><a href="foro.html">Comunidad</a></li>
+                <li><a href="sisco.html">SISCO</a></li>
+                <li><a href="encuesta.html" class="btn-secundario">Feedback</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <h1>Un espacio calmado para el estrés académico</h1>
+            <p class="subtitulo">Herramientas simples y una comunidad de apoyo para estudiantes del Tec. Disponible cuando las citas no lo están.</p>
+            <div class="hero-actions">
+                <a href="#recursos" class="btn-principal">Explorar recursos</a>
+                <a href="respiracion.html" class="btn-secundario">Probar respiración (2 min)</a>
+            </div>
+        </div>
+    </header>
+
+    <main id="recursos" class="container">
+        <h2>Todo lo que necesitas, en un solo lugar</h2>
+        <p class="section-lead">Elige lo que te ayude ahora: respirar, meditar, escuchar algo suave o hablar con alguien que te entiende.</p>
+
+        <div class="recursos-grid">
+            <a href="respiracion.html" class="card">
+                <div class="card-icon">
+                    <img src="images/ejecicios-de-respiracion.svg" alt="" onerror="this.style.display='none'">
+                </div>
+                <span class="card-keyword">Enfoque</span>
+                <h3>Respiración guiada</h3>
+                <p>2 a 5 minutos con ritmo visual, ideal antes de un examen.</p>
+            </a>
+
+            <a href="meditacion.html" class="card">
+                <div class="card-icon">
+                    <img src="images/meditaciones-guiadas.svg" alt="" onerror="this.style.display='none'">
+                </div>
+                <span class="card-keyword">Calma</span>
+                <h3>Meditaciones con audio</h3>
+                <p>Guía hablada en español para calmar la mente o dormir mejor.</p>
+            </a>
+
+            <a href="musica.html" class="card">
+                <div class="card-icon">
+                    <img src="images/musica-y-sonidos.svg" alt="" onerror="this.style.display='none'">
+                </div>
+                <span class="card-keyword">Concentración</span>
+                <h3>Sonidos y ambiente</h3>
+                <p>Lluvia, bosque, ruido blanco y más para desconectar.</p>
+            </a>
+
+            <a href="foro.html" class="card">
+                <div class="card-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                </div>
+                <span class="card-keyword">Comunidad</span>
+                <h3>Foro de apoyo</h3>
+                <p>Espacio anónimo entre compañeros, sin juicios.</p>
+            </a>
+
+            <a href="articulos.html" class="card">
+                <div class="card-icon">
+                    <img src="images/articulos-y-consejos.svg" alt="" onerror="this.style.display='none'">
+                </div>
+                <span class="card-keyword">Hábitos</span>
+                <h3>Consejos prácticos</h3>
+                <p>Estudio, sueño y manejo del estrés para el semestre.</p>
+            </a>
+
+            <a href="sisco.html" class="card">
+                <div class="card-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h6"/></svg>
+                </div>
+                <span class="card-keyword">Autoconocimiento</span>
+                <h3>Inventario SISCO</h3>
+                <p>Mide tu estrés académico. 10 minutos, anónimo.</p>
+            </a>
+
+            <a href="ayuda.html" class="card">
+                <div class="card-icon">
+                    <img src="images/llamada.png" alt="" style="width:20px;height:20px;object-fit:contain;">
+                </div>
+                <span class="card-keyword">Apoyo</span>
+                <h3>Ayuda profesional</h3>
+                <p>Contactos del Tec y líneas nacionales si lo necesitas.</p>
+            </a>
+        </div>
+    </main>
+
+    <section id="comunidad" class="apoyo-section container">
+        <div class="apoyo-grid">
+            <div class="apoyo-card">
+                <span class="card-keyword">Comunidad</span>
+                <h2>No tienes que pasar el semestre solo</h2>
+                <p>El foro es anónimo y está pensado para estudiantes del Tec. Comparte cómo te sientes o lee a otros que están en lo mismo.</p>
+                <a href="foro.html" class="btn-principal">Entrar al foro</a>
+            </div>
+            <div class="apoyo-card apoyo-card--accent" id="feedback">
+                <span class="card-keyword">Tu opinión</span>
+                <h2>Ayúdanos a mejorar</h2>
+                <p>Si usaste la plataforma, tu opinión cuenta para el proyecto de investigación. Toma solo unos minutos.</p>
+                <div class="hero-actions">
+                    <a href="sisco.html" class="btn-principal">Inventario SISCO</a>
+                    <a href="encuesta.html" class="btn-secundario">Encuesta rápida</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="nosotros" class="nota-proyecto">
+        <p>Hecho por estudiantes, para estudiantes del Instituto Tecnológico de Matamoros · Es un complemento de bienestar, no un sustituto de atención profesional.</p>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-col">
+                <a href="index.html" class="logo">RelajaTEC</a>
+                <p>Bienestar estudiantil · Tec de Matamoros</p>
+            </div>
+            <div class="footer-col">
+                <h4>Recursos</h4>
+                <ul>
+                    <li><a href="respiracion.html">Respiración</a></li>
+                    <li><a href="meditacion.html">Meditación</a></li>
+                    <li><a href="musica.html">Sonidos</a></li>
+                    <li><a href="foro.html">Foro</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Proyecto</h4>
+                <ul>
+                    <li><a href="sisco.html">Inventario SISCO</a></li>
+                    <li><a href="ayuda.html">Ayuda profesional</a></li>
+                    <li><a href="encuesta.html">Feedback</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Aviso</h4>
+                <ul>
+                    <li><a href="ayuda.html">No sustituye atención clínica</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

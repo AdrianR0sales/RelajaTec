@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meditaciones Guiadas - RelajaTEC</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">RelajaTEC<span class="logo-beta">beta</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html#recursos">Recursos</a></li>
+                <li><a href="foro.html">Comunidad</a></li>
+                <li><a href="encuesta.html" class="btn-secundario">Feedback</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="page-header container">
+        <a href="index.html" class="back-link">← Volver al inicio</a>
+        <h1>Meditaciones guiadas</h1>
+        <p style="color:#6b6560;max-width:540px;margin:0.5rem auto 0;">Sigue las indicaciones en pantalla a tu propio ritmo. Elige una sesión y dale a Iniciar.</p>
+    </div>
+
+    <main class="container" style="max-width:800px;padding-bottom:3rem;">
+        <div class="player-area" id="playerArea">
+            <h2 id="sessionTitle" style="font-size:1.25rem;">Selecciona una meditación</h2>
+            <div class="timer-big" id="medTimer">—</div>
+            <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+            <p class="guide-text" id="guideText">Elige una sesión abajo para comenzar tu pausa guiada en pantalla.</p>
+            <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;">
+                <button class="btn-principal" id="medStartBtn" onclick="toggleMed()" disabled>Iniciar</button>
+                <button class="btn-secundario" type="button" onclick="resetMed()">Reiniciar</button>
+            </div>
+        </div>
+
+        <div class="med-grid">
+            <div class="med-card">
+                <h3>Antes del examen</h3>
+                <div class="meta">~3 min · Guía visual</div>
+                <p>Calma la mente cuando sientes presión por una evaluación.</p>
+                <button class="btn-secundario" type="button" onclick="loadSession('exam')">Seleccionar</button>
+            </div>
+            <div class="med-card">
+                <h3>Body scan rápido</h3>
+                <div class="meta">~5 min · Guía visual</div>
+                <p>Suelta tensión del cuello, hombros y espalda acumulada al estudiar.</p>
+                <button class="btn-secundario" type="button" onclick="loadSession('body')">Seleccionar</button>
+            </div>
+            <div class="med-card">
+                <h3>Calma nocturna</h3>
+                <div class="meta">~6 min · Guía visual</div>
+                <p>Cierra el día académico y prepara el cuerpo para dormir.</p>
+                <button class="btn-secundario" type="button" onclick="loadSession('night')">Seleccionar</button>
+            </div>
+            <div class="med-card">
+                <h3>Enfoque para estudiar</h3>
+                <div class="meta">~4 min · Guía visual</div>
+                <p>Limpia distracciones y entra a un bloque de concentración.</p>
+                <button class="btn-secundario" type="button" onclick="loadSession('focus')">Seleccionar</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-col">
+                <a href="index.html" class="logo">RelajaTEC</a>
+                <p>Herramienta de autorregulación. No sustituye atención profesional.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="meditacion.js"></script>
+</body>
+</html>

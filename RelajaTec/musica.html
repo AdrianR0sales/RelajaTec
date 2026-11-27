@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Música y Sonidos - RelajaTEC</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">RelajaTEC<span class="logo-beta">beta</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html#recursos">Recursos</a></li>
+                <li><a href="foro.html">Comunidad</a></li>
+                <li><a href="encuesta.html" class="btn-secundario">Feedback</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="page-header container">
+        <a href="index.html" class="back-link">← Volver al inicio</a>
+        <h1>Sonidos para concentrarte o calmarte</h1>
+        <p style="color:#6b6560;max-width:520px;margin:0.5rem auto 0;">Cada sonido es distinto. Puedes combinar varios y ajustar el volumen de cada uno.</p>
+    </div>
+
+    <main class="container" style="padding-bottom:3rem;">
+        <div class="mixer">
+            <p style="margin:0 0 0.75rem;color:#6b6560;">Reproduciendo ahora</p>
+            <div class="now-playing" id="nowPlaying">Ninguno</div>
+            <button class="btn-secundario" type="button" onclick="stopAll()">Detener todo</button>
+        </div>
+
+        <div class="sound-grid" id="soundGrid"></div>
+
+        <div class="note">
+            <strong>Tip:</strong> Usa auriculares. Si un sonido no carga (internet), se usa una versión generada en el navegador. Los archivos vienen de fuentes libres (Mixkit).
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-col">
+                <a href="index.html" class="logo">RelajaTEC</a>
+                <p>Herramienta de autorregulación. No sustituye atención profesional.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="musica.js"></script>
+</body>
+</html>

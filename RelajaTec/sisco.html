@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario SISCO - RelajaTEC</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">RelajaTEC<span class="logo-beta">beta</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html#recursos">Recursos</a></li>
+                <li><a href="foro.html">Comunidad</a></li>
+                <li><a href="encuesta.html" class="btn-secundario">Feedback</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <div class="container">
+            <a href="index.html" class="back-link">← Volver al inicio</a>
+            <h1>Inventario SISCO del Estrés Académico</h1>
+            <p>Instrumento de Arturo Barraza Macías (2007). 31 ítems · Pre-test / Post-test · Anónimo con código de participante.</p>
+        </div>
+    </div>
+
+    <div class="form-wrap">
+        <div class="consent">
+            <strong>Consentimiento informado.</strong> La participación es voluntaria. Las respuestas se identifican solo con un código (no con tu nombre). Los datos se usan con fines académicos de este proyecto. Esta plataforma no diagnostica ni sustituye atención clínica. Si sientes malestar intenso, acude a orientación psicológica del Tec o a la Línea de la Vida (800 911 2000).
+        </div>
+
+        <div class="meta-box">
+            <div>
+                <label for="codigo">Código de participante *</label>
+                <input type="text" id="codigo" placeholder="Ej. AB15IL" maxlength="20" required>
+                <small style="color:#888;font-size:0.8rem;">2 letras nombre + día cumpleaños + 2 letras apellido</small>
+            </div>
+            <div>
+                <label for="momento">Momento de aplicación *</label>
+                <select id="momento">
+                    <option value="pre">Pre-test (antes de usar la plataforma)</option>
+                    <option value="post">Post-test (después del periodo de uso)</option>
+                </select>
+            </div>
+        </div>
+
+        <form id="siscoForm" onsubmit="submitSisco(event); return false;">
+            <!-- 1. Filtro -->
+            <div class="section">
+                <h2>1. Pregunta filtro</h2>
+                <div class="item">
+                    <div class="item-q">Durante el transcurso de este semestre, ¿has tenido momentos de preocupación o nerviosismo?</div>
+                    <div class="filter-row">
+                        <label><input type="radio" name="filtro" value="si" required onchange="toggleForm(true)"> Sí</label>
+                        <label><input type="radio" name="filtro" value="no" onchange="toggleForm(false)"> No</label>
+                    </div>
+                </div>
+                <p class="note" id="filtroNote" style="display:none;">Si respondiste «No», el inventario concluye aquí según las instrucciones del autor. Puedes guardar esta respuesta.</p>
+            </div>
+
+            <div id="restForm" class="hidden-block">
+                <!-- 2. Intensidad -->
+                <div class="section">
+                    <h2>2. Intensidad del estrés</h2>
+                    <div class="hint">Con una escala del 1 al 5, señala tu nivel de preocupación o nerviosismo (1 = poco, 5 = mucho).</div>
+                    <div class="intensity-scale">
+                        <label><input type="radio" name="intensidad" value="1" required><span>1</span></label>
+                        <label><input type="radio" name="intensidad" value="2"><span>2</span></label>
+                        <label><input type="radio" name="intensidad" value="3"><span>3</span></label>
+                        <label><input type="radio" name="intensidad" value="4"><span>4</span></label>
+                        <label><input type="radio" name="intensidad" value="5"><span>5</span></label>
+                    </div>
+                </div>
+
+                <!-- 3. Estresores -->
+                <div class="section">
+                    <h2>3. Estresores</h2>
+                    <div class="hint">Señala con qué frecuencia te inquietaron las siguientes situaciones. (1 Nunca · 2 Rara vez · 3 Algunas veces · 4 Casi siempre · 5 Siempre)</div>
+                    <div id="estresores"></div>
+                </div>
+
+                <!-- 4. Síntomas -->
+                <div class="section">
+                    <h2>4. Síntomas o reacciones</h2>
+                    <div class="hint">Señala con qué frecuencia tuviste las siguientes reacciones cuando estabas preocupado o nervioso.</div>
+                    <div id="sintomas"></div>
+                </div>
+
+                <!-- 5. Afrontamiento -->
+                <div class="section">
+                    <h2>5. Estrategias de afrontamiento</h2>
+                    <div class="hint">Señala con qué frecuencia utilizaste las siguientes estrategias para enfrentar la situación que te causaba preocupación o nerviosismo.</div>
+                    <div id="afrontamiento"></div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button type="submit" class="btn-principal">Calcular y guardar resultados</button>
+                <button type="button" class="btn-secundario" onclick="consultarCodigo()">Consultar pre/post por código</button>
+                <a href="index.html" class="btn-secundario">Cancelar</a>
+            </div>
+        </form>
+
+        <div class="result-box" id="resultBox">
+            <h3>Resultados del Inventario SISCO</h3>
+            <p id="resultMeta"></p>
+            <div class="result-grid">
+                <div class="result-card"><div class="val" id="rIntensidad">—</div><div class="lbl">Intensidad (1-5)</div></div>
+                <div class="result-card"><div class="val" id="rEstresores">—</div><div class="lbl">Estresores %</div></div>
+                <div class="result-card"><div class="val" id="rSintomas">—</div><div class="lbl">Síntomas %</div></div>
+                <div class="result-card"><div class="val" id="rAfront">—</div><div class="lbl">Afrontamiento %</div></div>
+                <div class="result-card"><div class="val" id="rGlobal">—</div><div class="lbl">Índice global %</div></div>
+            </div>
+            <p>Nivel de estrés académico: <span class="nivel-badge" id="rNivel">—</span></p>
+            <p class="note">Baremo del autor: 0–33 % Leve · 34–66 % Moderado · 67–100 % Profundo. El índice global se calcula con las dimensiones de estresores, síntomas y afrontamiento (ítems 3, 4 y 5). Escala de respuesta transformada: Nunca=0 … Siempre=4; media × 25 = porcentaje.</p>
+            <p class="note" id="saveNote"></p>
+            <div class="actions" style="margin-top:1rem;">
+                <a href="respiracion.html" class="btn-principal">Ir a ejercicios de respiración</a>
+                <a href="index.html" class="btn-secundario">Volver al inicio</a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-col">
+                <a href="index.html" class="logo">RelajaTEC</a>
+                <p>Instrumento: Barraza Macías, A. (2007). El Inventario SISCO del estrés académico. Investigación Educativa Duranguense, 7, 1-15.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="sisco.js"></script>
+</body>
+</html>

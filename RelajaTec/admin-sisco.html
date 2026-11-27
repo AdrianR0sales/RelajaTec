@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin SISCO - RelajaTEC</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">RelajaTEC</a>
+            <ul class="nav-links">
+                <li><a href="sisco.html">Formulario SISCO</a></li>
+                <li><a href="index.html">Inicio</a></li>
+            </ul>
+        </div>
+    </nav>
+    <div class="wrap">
+        <h1>Panel SISCO (investigación)</h1>
+        <p style="color:#666;">Requiere el servidor en ejecución (<code>cd server && npm start</code>).</p>
+        <div class="stats" id="stats"></div>
+        <button class="btn-principal" onclick="cargar()">Actualizar datos</button>
+        <div style="overflow-x:auto;margin-top:1.5rem;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Código</th>
+                        <th>Momento</th>
+                        <th>Filtro</th>
+                        <th>Intensidad</th>
+                        <th>Global %</th>
+                        <th>Nivel</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody">
+                    <tr><td colspan="7">Cargando…</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p id="msg" class="err" style="margin-top:1rem;"></p>
+    </div>
+    <script src="admin-sisco.js"></script>
+</body>
+</html>
