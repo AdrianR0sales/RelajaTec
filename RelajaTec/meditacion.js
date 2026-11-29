@@ -78,7 +78,7 @@
             stepIndex = 0;
             document.getElementById("sessionTitle").textContent = current.title;
             document.getElementById("medTimer").textContent = formatTime(remaining);
-            document.getElementById("guideText").textContent = current.steps[0].text;
+            setGuideText(current.steps[0].text, false);
             document.getElementById("progressFill").style.width = "0%";
             document.getElementById("medStartBtn").disabled = false;
             document.getElementById("medStartBtn").textContent = "Iniciar";
@@ -90,10 +90,15 @@
                 clearInterval(intervalId);
                 running = false;
                 document.getElementById("medStartBtn").textContent = "Continuar";
+                pauseAmbiente();
+                detenerVoz();
             } else {
                 running = true;
                 document.getElementById("medStartBtn").textContent = "Pausar";
                 intervalId = setInterval(tick, 1000);
+                reanudarAmbiente();
+                // Lee en voz alta el paso actual al (re)iniciar
+                setGuideText(current.steps[stepIndex].text, true);
             }
         }
 
@@ -106,26 +111,29 @@
             const elapsed = total - remaining;
             while (stepIndex < current.steps.length - 1 && current.steps[stepIndex + 1].t <= elapsed) {
                 stepIndex++;
-                document.getElementById("guideText").textContent = current.steps[stepIndex].text;
+                setGuideText(current.steps[stepIndex].text, true);
             }
 
             if (remaining <= 0) {
                 clearInterval(intervalId);
                 running = false;
-                document.getElementById("guideText").textContent = "Sesión completada. Tómate un momento en silencio antes de continuar.";
+                setGuideText("Sesión completada. Tómate un momento en silencio antes de continuar.", true);
                 document.getElementById("medStartBtn").textContent = "Iniciar";
                 document.getElementById("medStartBtn").disabled = true;
+                pauseAmbiente();
             }
         }
 
         function resetMed() {
             clearInterval(intervalId);
             running = false;
+            detenerVoz();
+            pauseAmbiente();
             if (current) {
                 remaining = total;
                 stepIndex = 0;
                 document.getElementById("medTimer").textContent = formatTime(remaining);
-                document.getElementById("guideText").textContent = current.steps[0].text;
+                setGuideText(current.steps[0].text, false);
                 document.getElementById("progressFill").style.width = "0%";
                 document.getElementById("medStartBtn").textContent = "Iniciar";
                 document.getElementById("medStartBtn").disabled = false;
@@ -136,5 +144,216 @@
             const m = Math.floor(s / 60);
             const sec = s % 60;
             return m + ":" + (sec < 10 ? "0" : "") + sec;
+        }
+
+        function setGuideText(text, hablar) {
+            document.getElementById("guideText").textContent = text;
+            if (hablar) hablarTexto(text);
+        }
+
+        /* ===================== Voz (Web Speech API) ===================== */
+        // Usa la síntesis de voz del propio navegador: no depende de internet
+        // ni de ningún servicio de pago. La calidad de la voz depende de las
+        // voces que tenga instaladas el navegador/sistema operativo de quien
+        // la escucha (Chrome y Edge suelen traer voces en español bastante
+        // naturales; otros navegadores pueden sonar más robóticos).
+        let vocesDisponibles = [];
+        let vozElegida = null;
+
+        // Nombres típicos de voces femeninas en español que traen Chrome/Edge/Safari.
+        const NOMBRES_VOZ_FEMENINA = [
+            "sabina", "dalia", "helena", "paulina", "mónica", "monica", "lucia", "lucía",
+            "laura", "elvira", "esperanza", "female", "mujer", "mia", "google español"
+        ];
+        const NOMBRES_VOZ_MASCULINA = [
+            "jorge", "diego", "juan", "carlos", "male", "hombre", "pablo", "raul", "raúl"
+        ];
+
+        function cargarVoces() {
+            vocesDisponibles = (window.speechSynthesis ? speechSynthesis.getVoices() : [])
+                .filter(v => v.lang && v.lang.toLowerCase().startsWith("es"));
+
+            // Si ningún navegador reporta voces en español (pasa en algunos Linux/Android
+            // sin paquetes de voz instalados), dejamos todas por si acaso hay alguna utilizable.
+            if (vocesDisponibles.length === 0 && window.speechSynthesis) {
+                vocesDisponibles = speechSynthesis.getVoices();
+            }
+
+            const select = document.getElementById("voiceSelect");
+            if (!select) return;
+            select.innerHTML = vocesDisponibles.map((v, i) =>
+                `<option value="${i}">${v.name} (${v.lang})</option>`
+            ).join("") || `<option value="">No hay voces disponibles en este navegador</option>`;
+
+            if (vocesDisponibles.length) {
+                // Intenta encontrar una voz con nombre reconociblemente femenino primero.
+                let idx = vocesDisponibles.findIndex(v =>
+                    NOMBRES_VOZ_FEMENINA.some(n => v.name.toLowerCase().includes(n))
+                );
+                if (idx === -1) {
+                    // si no hay match femenino claro, evita una claramente masculina
+                    idx = vocesDisponibles.findIndex(v =>
+                        !NOMBRES_VOZ_MASCULINA.some(n => v.name.toLowerCase().includes(n))
+                    );
+                }
+                if (idx === -1) idx = 0;
+                select.value = idx;
+                vozElegida = vocesDisponibles[idx];
+            }
+        }
+
+        function onVoiceChange() {
+            const select = document.getElementById("voiceSelect");
+            const idx = parseInt(select.value, 10);
+            vozElegida = vocesDisponibles[idx] || null;
+            // Deja escuchar un ejemplo corto al cambiar de voz
+            hablarTexto("Hola, así sueno yo.");
+        }
+
+        function onVozToggle() {
+            if (!document.getElementById("vozActiva").checked) detenerVoz();
+        }
+
+        let audioServidor = null;
+
+        function hablarTexto(texto) {
+            if (!document.getElementById("vozActiva").checked) return;
+            detenerVoz();
+
+            // 1) Intento principal: audio generado por el servidor (voz natural,
+            //    igual para cualquiera que entre al sitio).
+            audioServidor = new Audio("/api/tts?text=" + encodeURIComponent(texto));
+            let yaUsoRespaldo = false;
+            const usarRespaldo = () => {
+                if (yaUsoRespaldo) return;
+                yaUsoRespaldo = true;
+                hablarConVozNavegador(texto);
+            };
+            audioServidor.addEventListener("error", usarRespaldo);
+            const p = audioServidor.play();
+            if (p && p.catch) p.catch(usarRespaldo);
+        }
+
+        // 2) Respaldo: la voz que traiga instalada el navegador (puede sonar
+        //    más robótica según el dispositivo; por eso existe el selector "Voz").
+        function hablarConVozNavegador(texto) {
+            if (!window.speechSynthesis) return;
+            speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(texto);
+            u.lang = (vozElegida && vozElegida.lang) || "es-MX";
+            if (vozElegida) u.voice = vozElegida;
+            u.rate = 0.92;   // un poco más lenta, cadencia tranquila
+            u.pitch = 1.06;  // un toque más aguda, tono cálido
+            u.volume = 1;
+            speechSynthesis.speak(u);
+        }
+
+        function detenerVoz() {
+            if (audioServidor) {
+                try { audioServidor.pause(); } catch (e) {}
+                audioServidor = null;
+            }
+            if (window.speechSynthesis) speechSynthesis.cancel();
+        }
+
+        if (window.speechSynthesis) {
+            cargarVoces();
+            // En Chrome la lista de voces llega async la primera vez
+            speechSynthesis.onvoiceschanged = cargarVoces;
+        }
+
+        /* ===================== Sonido de fondo relajante ===================== */
+        // Un pad suave + una cama de ruido muy tenue, generado con Web Audio API
+        // (sin archivos externos), igual que los sonidos de la sección "Sonidos y ambiente".
+        let actx = null;
+        let ambienteNodos = null;
+        let ambienteGain = null;
+
+        function ensureActx() {
+            if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+            if (actx.state === "suspended") actx.resume();
+            return actx;
+        }
+
+        function crearAmbiente() {
+            const ctx = ensureActx();
+            const master = ctx.createGain();
+            master.gain.value = parseFloat(document.getElementById("volSonido").value);
+            master.connect(ctx.destination);
+
+            // cama de ruido rosa muy filtrada, casi un "aire" de fondo
+            const len = ctx.sampleRate * 4;
+            const buffer = ctx.createBuffer(1, len, ctx.sampleRate);
+            const data = buffer.getChannelData(0);
+            let b0 = 0, b1 = 0, b2 = 0;
+            for (let i = 0; i < len; i++) {
+                const white = Math.random() * 2 - 1;
+                b0 = 0.99886 * b0 + white * 0.0555179;
+                b1 = 0.99332 * b1 + white * 0.0750759;
+                b2 = 0.96900 * b2 + white * 0.1538520;
+                data[i] = (b0 + b1 + b2 + white * 0.1848) * 0.25;
+            }
+            const src = ctx.createBufferSource();
+            src.buffer = buffer;
+            src.loop = true;
+            const filt = ctx.createBiquadFilter();
+            filt.type = "lowpass";
+            filt.frequency.value = 650;
+            const noiseGain = ctx.createGain();
+            noiseGain.gain.value = 0.3;
+            src.connect(filt); filt.connect(noiseGain); noiseGain.connect(master);
+            src.start();
+
+            // pad armónico suave y muy quieto (acorde largo, como un "colchón")
+            const padGain = ctx.createGain();
+            padGain.gain.value = 0.05;
+            const padFreqs = [196.0, 246.94, 293.66]; // Sol3 - Si3 - Re4
+            const oscs = padFreqs.map((f) => {
+                const o = ctx.createOscillator();
+                o.type = "sine";
+                o.frequency.value = f;
+                o.connect(padGain);
+                o.start();
+                return o;
+            });
+            padGain.connect(master);
+
+            // respiración lenta del volumen, como una ola muy suave
+            const lfo = ctx.createOscillator();
+            lfo.frequency.value = 0.08;
+            const lfoGain = ctx.createGain();
+            lfoGain.gain.value = 0.015;
+            lfo.connect(lfoGain);
+            lfoGain.connect(padGain.gain);
+            lfo.start();
+
+            ambienteGain = master;
+            ambienteNodos = [src, ...oscs, lfo];
+        }
+
+        function reanudarAmbiente() {
+            if (!document.getElementById("sonidoActivo").checked) return;
+            if (!ambienteNodos) crearAmbiente();
+            else if (ambienteGain) ambienteGain.gain.value = parseFloat(document.getElementById("volSonido").value);
+        }
+
+        function pauseAmbiente() {
+            if (ambienteNodos) {
+                ambienteNodos.forEach(n => { try { n.stop(); } catch (e) {} try { n.disconnect(); } catch (e) {} });
+                ambienteNodos = null;
+                ambienteGain = null;
+            }
+        }
+
+        function onSonidoToggle() {
+            if (document.getElementById("sonidoActivo").checked) {
+                if (running) reanudarAmbiente();
+            } else {
+                pauseAmbiente();
+            }
+        }
+
+        function onVolSonido(v) {
+            if (ambienteGain) ambienteGain.gain.value = parseFloat(v);
         }
     

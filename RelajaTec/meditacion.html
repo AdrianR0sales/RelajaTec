@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Meditaciones Guiadas - RelajaTEC</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
 </head>
 <body>
     <nav class="navbar">
         <div class="container">
-            <a href="index.html" class="logo">RelajaTEC</a>
+            <a href="index.html" class="logo"><img src="images/relajatec-logo.jpg" alt="" class="logo-img">RelajaTec</a>
             <ul class="nav-links">
                 <li><a href="index.html#recursos">Recursos</a></li>
                 <li><a href="foro.html">Comunidad</a></li>
@@ -35,6 +35,29 @@
                 <button class="btn-principal" id="medStartBtn" onclick="toggleMed()" disabled>Iniciar</button>
                 <button class="btn-secundario" type="button" onclick="resetMed()">Reiniciar</button>
             </div>
+
+            <div class="med-controles">
+                <label class="med-control-item">
+                    <input type="checkbox" id="vozActiva" checked onchange="onVozToggle()">
+                    Leer en voz alta
+                </label>
+                <label class="med-control-item">
+                    Voz de respaldo:
+                    <select id="voiceSelect" onchange="onVoiceChange()"></select>
+                </label>
+                <label class="med-control-item">
+                    <input type="checkbox" id="sonidoActivo" checked onchange="onSonidoToggle()">
+                    Sonido de fondo
+                </label>
+                <label class="med-control-item">
+                    Vol. fondo
+                    <input type="range" id="volSonido" min="0" max="1" step="0.05" value="0.3" oninput="onVolSonido(this.value)">
+                </label>
+            </div>
+            <p style="font-size:0.78rem;color:var(--text-muted,#6b6560);margin-top:0.5rem;">
+                Usamos una voz generada por el servidor (más natural). Si tu conexión no lo permite,
+                se usa automáticamente la voz de tu navegador — ahí sí puedes elegir cuál.
+            </p>
         </div>
 
         <div class="med-grid">
@@ -68,7 +91,7 @@
     <footer class="footer">
         <div class="container">
             <div class="footer-col">
-                <a href="index.html" class="logo">RelajaTEC</a>
+                <a href="index.html" class="logo">RelajaTec</a>
                 <p>Herramienta de autorregulación. No sustituye atención profesional.</p>
             </div>
         </div>
